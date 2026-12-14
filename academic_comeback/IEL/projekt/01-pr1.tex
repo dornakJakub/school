@@ -1,0 +1,122 @@
+\section{Příklad 1}
+% Jako parametr zadejte skupinu (A-H)
+\prvniZadani{G}
+\subsection{Zjednodušení obvodu}
+\paragraph{1.1.1}Zdroje napětí jsou zapojeny sériově, takže je lze spojit.
+\[
+U = U_1 + U_2 = 130 + 60 = 190 \mathrm{V}
+\]
+Rezistory $R_4$ a $R_6$ jsou zapojeny sériově a lze je sečíst.
+\[
+R_{46} = R_4 + R_6 = 440 + 650 = 1090\, \Omega
+\]
+Rezistory $R_7$ a $R_8$ jsou zapojeny paralelně a lze je taky spojit.
+\[
+R_{78} = \frac{R_7*R_8}{R_7+R_8} = \frac{410*275}{410+275} =  164.5985\, \Omega
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_1.png}
+    \caption{1.1.1}
+    \label{fig:circuit}
+\end{figure}
+
+\paragraph{1.1.2}Rezistory $R_1$, $R_2$ a $R_3$ jsou zapojeny do trojúhelníku a lze je převést na zapojení hvězda.
+\[
+R_A = \frac{R_1*R_2}{R_1+R_2+R_3} = 141.2389\, \Omega
+\]
+\[
+R_B = \frac{R_1*R_3}{R_1+R_2+R_3} = 110.9735\, \Omega
+\]
+\[
+R_C = \frac{R_2*R_3}{R_1+R_2+R_3} = 122.6549\, \Omega
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_2.png}
+    \caption{1.1.2}
+    \label{fig:circuit}
+\end{figure}
+
+\paragraph{1.1.3} Vzniká následující obvod, ve kterém lze spojit sériově zapojené rezistory.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_3.png}
+    \caption{1.1.3}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+R_{B46} = R_B+R_{46} = 1200.9735\, \Omega
+\]
+\[
+R_{C5} = R_C+R_5 = 572.6549\, \Omega
+\]
+
+\paragraph{1.1.4} Po spojení sériových rezistorů můžeme paralelně spojit rezistory $R_{B46}$ a $R_{C5}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_4.png}
+    \caption{1.1.4}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+R_{B46C5} = \frac{R_B46*R_C5}{R_B46+R_C5} = \frac{1200.9735*572.6549}{1200.9735+572.6549} = 387.7607\, \Omega
+\]
+
+\paragraph{1.1.5} Vznikne obvod, ve kterém lze zbylé rezistory spojit sériově.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_5.png}
+    \caption{1.1.5}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+R_{Ekv} = R_A+R_{B46C5}+R{78} = 141.2389+387.7607+164.5985 = 693.5981\, \Omega
+\]
+
+\paragraph{1.1.6} Ve výsledném obvodu vypočítáme celkový proud pomocí Ohmova zákonu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_6.png}
+    \caption{1.1.6}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+I = \frac{U}{R_{Ekv}} = 0.2739\, \ mathrm{A}
+\]
+
+\subsection{Zpětné skládání obvodu}
+\paragraph{1.2.1}V obvodu prochází vž   dy stejný proud, vypočítám tedy napětí na rezistorech.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_5.png}
+    \caption{1.2.1}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+\boxed{U_{R78} = I * R_{78} = 45.0891\, \mathrm{V}}
+\]
+
+\paragraph{1.2.2}Rezistor $R_{78}$ vznikl spojením paralelně zapojených rezistorů $R_7$ a $R_8$. Tím pádem $U_{R78}$ = $U_{R7}$ = $U_{R8}$. Proud na $R_7$ dopočítám pomocí Ohmova zákonu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr1_4.png}
+    \caption{1.2.2}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+\boxed{I_{R7} = \frac{U_{R7}}{R_7} = 109.973\, \mathrm{mA}}
+\]

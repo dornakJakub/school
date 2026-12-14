@@ -1,0 +1,231 @@
+\section{Příklad 5}
+% Jako parametr zadejte skupinu (A-H)
+\patyZadani{B}
+
+\subsection{Sestavení diferenciální rovnice}
+
+\paragraph{5.1.1} Po sepnutí spínače $S$ prochází
+rezistorem $R$ a cívkou $L$ stejný proud $i_L$.
+Pomocí druhého Kirchhoffova zákona sestavím rovnici.
+
+\[
+U-U_R-U_L=0
+\]
+
+Napětí na rezistoru a cívce lze vyjádřit jako:
+
+\[
+U_R=R*i_L
+\]
+
+\[
+U_L=L\frac{\mathrm{d}i_L}{\mathrm{d}t}
+\]
+
+Dosazením dostanu diferenciální rovnici.
+
+\[
+L\frac{\mathrm{d}i_L}{\mathrm{d}t}+Ri_L=U
+\]
+
+\paragraph{5.1.2} Do diferenciální rovnice dosadím
+hodnoty parametrů ze zadání.
+
+\[
+2\frac{\mathrm{d}i_L}{\mathrm{d}t}+100i_L=20
+\]
+
+Rovnici vydělím dvěma.
+
+\[
+\frac{\mathrm{d}i_L}{\mathrm{d}t}+50i_L=10
+\]
+
+\subsection{Analytické řešení diferenciální rovnice}
+
+\paragraph{5.2.1} Nejprve vyřeším homogenní
+diferenciální rovnici.
+
+\[
+\frac{\mathrm{d}i_L}{\mathrm{d}t}+50i_L=0
+\]
+
+Separuji proměnné.
+
+\[
+\frac{\mathrm{d}i_L}{i_L}=-50\,\mathrm{d}t
+\]
+
+Provedu integraci obou stran rovnice.
+
+\[
+\int\frac{1}{i_L}\,\mathrm{d}i_L
+=-50\int\mathrm{d}t
+\]
+
+\[
+\ln|i_L|=-50t+C_1
+\]
+
+Homogenní řešení má tedy tvar:
+
+\[
+i_{Lh}(t)=Ce^{-50t}
+\]
+
+\paragraph{5.2.2} Protože pravá strana diferenciální
+rovnice je konstantní, hledám partikulární řešení
+ve tvaru konstanty $K$.
+
+\[
+i_{Lp}(t)=K
+\]
+
+Derivace konstanty je nulová.
+
+\[
+\frac{\mathrm{d}i_{Lp}}{\mathrm{d}t}=0
+\]
+
+Dosadím do diferenciální rovnice.
+
+\[
+0+50K=10
+\]
+
+\[
+K=\frac{10}{50}=0.2\,\mathrm{A}
+\]
+
+Partikulární řešení je tedy:
+
+\[
+i_{Lp}(t)=0.2\,\mathrm{A}
+\]
+
+\paragraph{5.2.3} Obecné řešení diferenciální rovnice
+získám sečtením homogenního a partikulárního řešení.
+
+\[
+i_L(t)=i_{Lh}(t)+i_{Lp}(t)
+\]
+
+\[
+i_L(t)=Ce^{-50t}+0.2
+\]
+
+\paragraph{5.2.4} Integrační konstantu $C$ vypočítám
+dosazením počáteční podmínky ze zadání.
+
+\[
+i_L(0)=2\,\mathrm{A}
+\]
+
+\[
+2=Ce^{-50*0}+0.2
+\]
+
+\[
+2=C+0.2
+\]
+
+\[
+C=2-0.2=1.8\,\mathrm{A}
+\]
+
+Výsledné analytické řešení diferenciální rovnice je:
+
+\[
+\boxed{i_L(t)=1.8e^{-50t}+0.2\,\mathrm{A}}
+\]
+
+\subsection{Kontrola výpočtu}
+
+\paragraph{5.3.1} Provedu kontrolu výpočtu dosazením
+výsledného řešení do sestavené diferenciální rovnice.
+
+\[
+2\frac{\mathrm{d}i_L}{\mathrm{d}t}+100i_L=20
+\]
+
+Nejprve vypočítám derivaci proudu $i_L(t)$.
+
+\[
+\frac{\mathrm{d}i_L}{\mathrm{d}t}
+=\frac{\mathrm{d}}{\mathrm{d}t}
+(1.8e^{-50t}+0.2)
+\]
+
+\[
+\frac{\mathrm{d}i_L}{\mathrm{d}t}
+=-90e^{-50t}
+\]
+
+Proud a jeho derivaci dosadím do diferenciální rovnice.
+
+\[
+2*(-90e^{-50t})+100*(1.8e^{-50t}+0.2)=20
+\]
+
+\[
+-180e^{-50t}+180e^{-50t}+20=20
+\]
+
+\[
+20=20
+\]
+
+Levá strana rovnice se rovná pravé straně,
+diferenciální rovnice je tedy splněna.
+
+\paragraph{5.3.2} Ověřím také počáteční podmínku.
+
+\[
+i_L(0)=1.8e^{-50*0}+0.2
+\]
+
+\[
+i_L(0)=1.8+0.2=2\,\mathrm{A}
+\]
+
+Počáteční podmínka je také splněna.
+
+\subsection{Časový průběh proudu}
+
+\paragraph{5.4.1} Vypočítám časovou konstantu
+obvodu RL.
+
+\[
+\tau=\frac{L}{R}=\frac{2}{100}
+=0.02\,\mathrm{s}=20\,\mathrm{ms}
+\]
+
+\paragraph{5.4.2} Vypočítám ustálenou hodnotu
+proudu procházejícího cívkou.
+
+\[
+i_L(\infty)=\frac{U}{R}=\frac{20}{100}
+=0.2\,\mathrm{A}
+\]
+
+Proud cívkou exponenciálně klesá z počáteční
+hodnoty $2\,\mathrm{A}$ na ustálenou hodnotu
+$0.2\,\mathrm{A}$.
+
+\subsection{Výsledky}
+
+Výsledná diferenciální rovnice:
+
+\[
+\boxed{\frac{\mathrm{d}i_L}{\mathrm{d}t}+50i_L=10}
+\]
+
+Analytické řešení pro $t\geq0$:
+
+\[
+\boxed{i_L(t)=1.8e^{-50t}+0.2\,\mathrm{A}}
+\]
+
+Kontrolou dosazením bylo ověřeno, že výsledné
+řešení splňuje diferenciální rovnici i počáteční
+podmínku.

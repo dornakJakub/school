@@ -1,0 +1,112 @@
+\section{Příklad 2}
+% Jako parametr zadejte skupinu (A-H)
+\druhyZadani{B}
+
+\subsection{Úprava obvodu}
+\paragraph{2.1.1} Odpojím rezistor $R_6$ a napěťový zdroj nahradím zkratem.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr2_1.png}
+    \caption{2.1.1}
+    \label{fig:circuit}
+\end{figure}
+
+\paragraph{2.1.2} Obvod překreslím, aby se mi s ním lépe pracovalo.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr2_2.png}
+    \caption{2.1.2}
+    \label{fig:circuit}
+\end{figure}
+
+\paragraph{2.1.3} Spojováním rezistorů spočítám odpor $R_I$.
+
+\[
+R_{12} = R_1 + R_2 = 920\, \Omega
+\]
+
+\[
+R_{123} = \frac{R_{12}*R_3}{R_{12}+R_3} = 177.5439\, \Omega
+\]
+
+\[
+R_{1234} = R_{123} + R_4 = 747.5439\, \Omega
+\]
+
+\[
+R_I = \frac{R_{1234}*R_5}{R_{1234}+R_5} = 88.2012\, \Omega
+\]
+
+\[
+R_I = \frac{R_{1234}*R_5}{R_{1234}+R_5} = 88.2012\, \Omega
+\]
+
+\subsection{Výpočet napětím mezi svorkami A a B}
+\paragraph{2.2.1} Vemu obvod bez $R_6$ a zjistím napětí mezi svorkami A a B. K tomu potřebuji spočítat napětí ve smyčkách pomocí 2. Kirchhoffova zákonu.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr2_3.png}
+    \caption{2.2.1}
+    \label{fig:circuit}
+\end{figure}
+
+\paragraph{2.2.2} Pro 2. smyčku uvažuju rezistory R4 a R5 sériově, proto je můžu spojit a sečíst.
+
+\[
+\begin{cases}
+R_{12}*I_x + R_3*I_y = U \\
+R_{12}*I_x + R_{45}*(I_x-I_y) = U
+\end{cases}
+\]
+
+\[
+\begin{cases}
+920*I_x + 220*I_y = 100 \\
+920*I_x + 670*I_x - 670*I_y = 100
+\end{cases}
+\]
+
+\[
+\begin{cases}
+920*I_x + 220*I_y = 100 \\
+1590*I_x - 670*I_y = 100    
+\end{cases}
+\]
+
+\[670*I_x - 890*I_y = 0\]
+\[670*I_x = 890*I_y\]
+\[I_y = \frac{67*I_x}{89}\]
+\[920*I_x + \frac{220*67}{89}*I_x = 100\]
+\[1085.618*I_x = 100\]
+\[I_x = \frac{100}{1085.618}\]
+\[I_x = 0.0921\, \mathrm{A}\]
+\[920*0.0921 + 220*I_y = 100\]
+\[220*I_y = 15.2556\]
+\[I_y = \frac{15.2556}{220}\]
+\[I_y = 0.0693\, \mathrm{A}\]
+\[I_z = I_x - I_y = 0.0227\, \mathrm{A}\]
+
+\paragraph{2.2.3} Nyní pomocí Ohmova zákonu vypočítám napětí $U_i$.
+
+\[U_i = I_z * R_5 = 2.277\, \mathrm{V}\]
+
+\subsection{Výpočet hledaných hodnot}
+\paragraph{2.3.1} Sestavím obvod s $U_i, R_i a R_6$ a pomocí ohmova zákonu vypočítám hledané hodnoty.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../fig/Pr2_4.png}
+    \caption{2.3.1}
+    \label{fig:circuit}
+\end{figure}
+
+\[
+\boxed{I_{R6} = \frac{U_i}{R_i+R_6} = \frac{2.277}{88.2012 + 50} = 16.475\, \mathrm{mA}}
+\]
+
+\[
+\boxed{U_{R6} = I_{R6} * R_6 = 0.8237\, \mathrm{V}}
+\]
